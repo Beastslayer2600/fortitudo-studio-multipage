@@ -3,6 +3,7 @@ import Link from "next/link";
 import { INSIGHT_PRINCIPLES } from "@/lib/principles";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/insights" },
   title: "Insights | Gert Fourie Financial Adviser",
   description:
     "Structured perspectives on economic cycles, portfolio construction, tax developments, risk management, and behavioural finance in South Africa.",

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About Gert Fourie · A plan you'll actually keep",
   description:
     "Gert Fourie is a financial adviser with Liberty Group in Pretoria, helping young professionals, business owners and families build a plan they'll actually keep.",

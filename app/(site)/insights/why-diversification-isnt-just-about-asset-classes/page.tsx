@@ -48,7 +48,8 @@ const dimensions = [
 ] as const;
 
 export const metadata: Metadata = {
-  title: "Why Diversification Isn't Just About Asset Classes | Gert Fourie",
+  alternates: { canonical: "/insights/why-diversification-isnt-just-about-asset-classes" },
+  title: "Why Diversification Isn't Just About Asset Classes",
   description:
     "Real diversification goes deeper than splitting money between shares, bonds, and cash. A look at the hidden correlations that undermine portfolios that look diversified on paper.",
 };

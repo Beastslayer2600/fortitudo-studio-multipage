@@ -27,7 +27,8 @@ const considerations = [
 ] as const;
 
 export const metadata: Metadata = {
-  title: "South Africa's Two-Pot Retirement System | Gert Fourie",
+  alternates: { canonical: "/insights/two-pot-retirement-system" },
+  title: "South Africa's Two-Pot Retirement System",
   description:
     "What the two-pot retirement reform actually changes for your contributions, access to funds, and long-term retirement planning - explained plainly.",
 };
