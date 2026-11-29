@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "Services",
   description:
     "Retirement planning, investment discipline, protection, estate planning, tax-efficient structuring, and risk management under Liberty Group Limited (FSP 2409).",

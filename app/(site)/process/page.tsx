@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/process" },
   title: "My Process",
   description:
     "A structured, four-step approach - strategic clarity, financial analysis, plan design, and ongoing review - built to give you a plan you’ll actually keep.",

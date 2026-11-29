@@ -71,6 +71,7 @@ const mindsetPoints = [
 ] as const;
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides/building-wealth-on-a-starter-salary" },
   title: "Building Wealth on a Starter Salary | Gert Fourie",
   description:
     "A practical guide for young professionals who want to start building wealth early through structure, protection, and disciplined investing.",

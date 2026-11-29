@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description:
     "Book a consultation with Gert Fourie, financial adviser with Liberty Group in Pretoria - reach out by phone, email, or the contact form.",

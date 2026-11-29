@@ -43,7 +43,8 @@ const safeguards = [
 ] as const;
 
 export const metadata: Metadata = {
-  title: "Sequence-of-Returns Risk Explained | Gert Fourie",
+  alternates: { canonical: "/insights/sequence-of-returns-risk" },
+  title: "Sequence-of-Returns Risk Explained",
   description:
     "Why the order of investment returns - not just the average - can determine whether a retirement income plan survives. A structured look at sequence-of-returns risk and how to plan around it.",
 };
