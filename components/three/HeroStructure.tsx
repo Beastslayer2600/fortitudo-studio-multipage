@@ -1,7 +1,5 @@
 'use client';
 
-import Scene3D from './Scene3D';
-
 /**
  * Drop-in backdrop for the existing hero. It positions itself absolutely and
  * sits behind the copy, so the hero section only needs `relative` and its
@@ -23,7 +21,49 @@ export default function HeroStructure() {
             linear-gradient(180deg,#08201a 0%,#061710 100%)`,
         }}
       />
-      <Scene3D variant="structure" className="absolute inset-0 -z-10 overflow-hidden" />
+      {/* A structure drawn in thin gold rules, once, on arrival: floors rise, then columns.
+          SVG and CSS only, so the hero no longer pulls in three.js. */}
+      <svg
+        aria-hidden="true"
+        className="hero-frame pointer-events-none absolute inset-0 -z-10 h-full w-full"
+        viewBox="0 0 1200 800"
+        preserveAspectRatio="xMidYMax slice"
+      >
+        <g fill="none" stroke="#c8a45c" strokeWidth="1" vectorEffect="non-scaling-stroke">
+          {Array.from({ length: 9 }, (_, i) => {
+            const y = 760 - i * 70;
+            const inset = i * 14;
+            return (
+              <line
+                key={`f${i}`}
+                className="hf-floor"
+                pathLength={1}
+                x1={360 + inset}
+                x2={840 - inset}
+                y1={y}
+                y2={y}
+                style={{ animationDelay: `${0.15 + i * 0.12}s` }}
+              />
+            );
+          })}
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+            const xb = 360 + i * 80;
+            const xt = 472 + i * 42.7;
+            return (
+              <line
+                key={`c${i}`}
+                className="hf-col"
+                pathLength={1}
+                x1={xb}
+                y1={760}
+                x2={xt}
+                y2={200}
+                style={{ animationDelay: `${1 + i * 0.08}s` }}
+              />
+            );
+          })}
+        </g>
+      </svg>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
