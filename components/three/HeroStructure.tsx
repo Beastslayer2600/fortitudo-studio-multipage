@@ -1,5 +1,8 @@
 'use client';
 
+import { useCallback, useState } from 'react';
+import Scene3D from './Scene3D';
+
 /**
  * Drop-in backdrop for the existing hero. It positions itself absolutely and
  * sits behind the copy, so the hero section only needs `relative` and its
@@ -9,6 +12,8 @@
  * reduced-motion visitors actually see, so it has to stand on its own.
  */
 export default function HeroStructure() {
+  const [built, setBuilt] = useState(false);
+  const onHandle = useCallback(() => setBuilt(true), []);
   return (
     <>
       <div
@@ -21,11 +26,12 @@ export default function HeroStructure() {
             linear-gradient(180deg,#08201a 0%,#061710 100%)`,
         }}
       />
-      {/* A structure drawn in thin gold rules, once, on arrival: floors rise, then columns.
-          SVG and CSS only, so the hero no longer pulls in three.js. */}
+      {/* Blueprint: a structure drawn in thin gold rules on arrival (SVG/CSS, instant).
+          Once the browser is idle the 3D tower loads, builds itself and the blueprint fades.
+          Reduced-motion and no-WebGL visitors keep the blueprint. */}
       <svg
         aria-hidden="true"
-        className="hero-frame pointer-events-none absolute inset-0 -z-10 h-full w-full"
+        className={`hero-frame pointer-events-none absolute inset-0 -z-10 h-full w-full${built ? ' is-built' : ''}`}
         viewBox="0 0 1200 800"
         preserveAspectRatio="xMidYMax slice"
       >
@@ -64,12 +70,13 @@ export default function HeroStructure() {
           })}
         </g>
       </svg>
+      <Scene3D variant="structure" defer onHandle={onHandle} className="absolute inset-0 -z-10 overflow-hidden" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            'linear-gradient(180deg,rgba(6,23,16,.6),rgba(6,23,16,.25) 45%,#061710)',
+            'linear-gradient(180deg,rgba(6,23,16,.45),rgba(6,23,16,.12) 45%,#061710)',
         }}
       />
       {/* wide screens: angle the scrim so the copy column stays legible */}
@@ -78,7 +85,7 @@ export default function HeroStructure() {
         className="pointer-events-none absolute inset-0 -z-10 hidden lg:block"
         style={{
           background:
-            'linear-gradient(96deg,#061710 2%,rgba(6,23,16,.88) 34%,rgba(6,23,16,.1) 64%,rgba(6,23,16,0) 80%)',
+            'linear-gradient(96deg,#061710 2%,rgba(6,23,16,.85) 30%,rgba(6,23,16,.05) 56%,rgba(6,23,16,0) 70%)',
         }}
       />
     </>

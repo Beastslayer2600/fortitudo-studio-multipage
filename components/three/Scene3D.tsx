@@ -7,6 +7,8 @@ interface Props {
   variant: SceneVariant;
   onHandle?: (h: SceneHandle) => void;
   className?: string;
+  /** Wait until the browser is idle before fetching three.js (for scenes visible on first paint). */
+  defer?: boolean;
 }
 
 /** True only when the device can actually create a WebGL context. */
@@ -34,7 +36,7 @@ function canUseWebGL(): boolean {
  * capability probe, lazy mount, off-screen pause, visibility pause,
  * context-loss recovery, full dispose.
  */
-export default function Scene3D({ variant, onHandle, className }: Props) {
+export default function Scene3D({ variant, onHandle, className, defer = false }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -85,6 +87,15 @@ export default function Scene3D({ variant, onHandle, className }: Props) {
       if (mounted || cancelled) return;
       mounted = true;
       try {
+        if (defer) {
+          // Let the page paint and become interactive first; the SVG blueprint covers this gap.
+          await new Promise<void>((r) => {
+            const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+            if (w.requestIdleCallback) w.requestIdleCallback(() => r(), { timeout: 2000 });
+            else setTimeout(r, 1200);
+          });
+          if (cancelled) return;
+        }
         const THREE = await import('three');
         if (cancelled) return;
 
@@ -165,7 +176,7 @@ export default function Scene3D({ variant, onHandle, className }: Props) {
       disposeHandle();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [variant]);
+  }, [variant, defer]);
 
   return (
     <div ref={hostRef} className={className} aria-hidden="true">

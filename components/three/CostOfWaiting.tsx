@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import CostBars from '@/components/home/CostBars';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Scene3D from './Scene3D';
+import type { SceneHandle } from '@/lib/three/scenes';
 
 const START = 500_000;
 const INFL = 0.05;   // inflation
@@ -19,15 +20,28 @@ const rands = (n: number) =>
  */
 export default function CostOfWaiting() {
   const [years, setYears] = useState(30);
+  const handleRef = useRef<SceneHandle | null>(null);
 
   const cash = START / Math.pow(1 + INFL, years);
   const grown = START * Math.pow((1 + GROW) / (1 + INFL), years);
 
+  const onHandle = useCallback((h: SceneHandle) => { handleRef.current = h; }, []);
+
+  useEffect(() => {
+    handleRef.current?.set?.(
+      Math.max(0.06, cash / START),
+      Math.min(1, grown / CAP),
+    );
+  }, [cash, grown]);
 
   return (
     <section id="cost-of-waiting" className="scroll-mt-24 py-14 md:py-24">
       <div className="mx-auto grid w-full max-w-[1240px] items-center gap-10 px-5 md:px-8 lg:grid-cols-2 lg:gap-14">
-        <CostBars cash={cash} grown={grown} cap={CAP} />
+        <Scene3D
+          variant="compare"
+          onHandle={onHandle}
+          className="relative order-first aspect-[4/5] max-h-[560px] w-full overflow-hidden rounded-md lg:aspect-square"
+        />
 
         <div>
           <p className="mb-4 text-[.68rem] uppercase tracking-[.18em] text-[#c8a45c]">

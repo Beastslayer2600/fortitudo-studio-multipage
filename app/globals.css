@@ -79,3 +79,7 @@ h1,h2,h3,h4{font-family: Georgia, "Times New Roman", Times, serif}
 @media (prefers-reduced-motion: reduce) {
   .hero-frame line { animation: none; stroke-dashoffset: 0; }
 }
+.hero-frame { transition: opacity 1.2s ease; }
+.hero-frame.is-built { opacity: 0; }
+/* Wide screens: the 3D tower sits right of the copy, so the blueprint does too. */
+@media (min-width: 900px) { .hero-frame { transform: translateX(27%); } }

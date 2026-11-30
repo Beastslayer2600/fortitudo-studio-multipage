@@ -81,26 +81,26 @@ export default function Home() {
       {/* Hero */}
       <section className="relative isolate min-h-[100svh] overflow-hidden pt-20 md:pt-24">
         <HeroStructure />
-        <div className="relative z-10 flex min-h-[100svh] items-center justify-center">
-          <div className="container relative z-10 max-w-5xl px-6 text-center">
+        <div className="relative z-10 flex min-h-[100svh] items-center justify-center lg:justify-start">
+          <div className="container relative z-10 max-w-5xl px-6 text-center lg:mx-0 lg:max-w-[46rem] lg:pl-[max(3rem,calc((100vw-1240px)/2+2rem))] lg:pr-0 lg:text-left">
             <p className="mb-4 text-sm uppercase tracking-[0.22em] text-[var(--gold)]">
               Liberty Group (FSP 2409) · Pretoria
             </p>
 
             <h1 className="mb-6 font-serif text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl md:text-6xl">
-              <span className="block text-balance">You work hard for your money.</span>
+              <span className="block text-balance lg:text-pretty">You work hard for your money.</span>
               <span className="block text-balance">Let&apos;s structure it to endure.</span>
             </h1>
 
-            <p className="mx-auto mb-4 max-w-3xl text-balance text-lg opacity-90 md:text-2xl">
+            <p className="mx-auto mb-4 max-w-3xl text-balance text-lg opacity-90 md:text-2xl lg:mx-0 lg:max-w-xl">
               Structured financial strategy for professionals building wealth, who want clarity, not complexity.
             </p>
 
-            <p className="mx-auto mb-10 max-w-2xl text-sm text-white/55 md:text-base">
+            <p className="mx-auto mb-10 max-w-2xl text-sm text-white/55 md:text-base lg:mx-0">
               Gert Fourie · Financial Adviser · Helping you build a plan you&apos;ll actually keep.
             </p>
 
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6 lg:justify-start">
               <Link
                 href="/contact"
                 className="rounded-xl bg-[var(--gold)] px-10 py-5 text-lg font-medium text-[#0a231a] shadow-lg transition-all hover:bg-white"
@@ -115,7 +115,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="mt-10 flex items-center justify-center gap-3 text-left">
+            <div className="mt-10 flex items-center justify-center gap-3 text-left lg:justify-start">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white">
                 <Image
                   src="/liberty-standard-bank-group.png"

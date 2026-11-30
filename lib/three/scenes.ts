@@ -89,6 +89,8 @@ function buildStructure(THREE: THREE_NS, canvas: HTMLCanvasElement): SceneHandle
   const H = 0.62;
   const plateGeo = bin.add(new THREE.BoxGeometry(3.4, 0.05, 3.4));
   const plateEdge = bin.add(new THREE.EdgesGeometry(plateGeo));
+  // Per-floor handles for the build-in and the light sweep.
+  const floors: { group: any; plate: any; edge: any; plateOp: number; edgeOp: number; y: number }[] = [];
 
   for (let i = 0; i < FLOORS; i++) {
     const wide = i % 4 === 0;
@@ -130,12 +132,21 @@ function buildStructure(THREE: THREE_NS, canvas: HTMLCanvasElement): SceneHandle
     floor.scale.set(s, 1, s);
     floor.rotation.y = i * 0.018;
     g.add(floor);
+    floors.push({
+      group: floor,
+      plate: plateMat,
+      edge: edge.material,
+      plateOp: (plateMat as any).opacity,
+      edgeOp: (edge.material as any).opacity,
+      y: i * H,
+    });
   }
 
   const colMat = mobile
     ? bin.add(new THREE.MeshBasicMaterial({ color: 0xc8a45c }))
     : bin.add(new THREE.MeshStandardMaterial({ color: 0xc8a45c, roughness: 0.35, metalness: 0.8 }));
   const colGeo = bin.add(new THREE.CylinderGeometry(0.035, 0.035, FLOORS * H, mobile ? 6 : 8));
+  const cols: any[] = [];
   (
     [
       [-1.5, -1.5],
@@ -147,6 +158,7 @@ function buildStructure(THREE: THREE_NS, canvas: HTMLCanvasElement): SceneHandle
     const col = new THREE.Mesh(colGeo, colMat);
     col.position.set(x, (FLOORS * H) / 2, z);
     g.add(col);
+    cols.push(col);
   });
 
   if (!mobile) {
@@ -185,11 +197,36 @@ function buildStructure(THREE: THREE_NS, canvas: HTMLCanvasElement): SceneHandle
       fit();
       eased.x += (pointer.x - eased.x) * 0.04;
       eased.y += (pointer.y - eased.y) * 0.04;
-      g.rotation.y = t * 0.055;
+
+      // Build-in: floors rise into place one after another, columns grow with them.
+      const ease = (p: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);
+      const buildEnd = 0.3 + FLOORS * 0.07 + 0.9;
+      // Light sweep: a bright band travels up the floors every few seconds once built.
+      const cycle = FLOORS + 14;
+      const sweep = t > buildEnd ? ((t - buildEnd) * 7) % cycle : -99;
+      for (let i = 0; i < floors.length; i++) {
+        const f = floors[i];
+        const p = ease((t - 0.3 - i * 0.07) / 0.9);
+        f.group.position.y = f.y - (1 - p) * 2.6;
+        const glow = Math.max(0, 1 - Math.abs(i - sweep) / 1.6);
+        f.edge.opacity = Math.min(1, f.edgeOp * p + glow * 0.7);
+        f.plate.opacity = f.plateOp * p + glow * 0.12;
+      }
+      const cp = ease((t - 0.2) / (buildEnd - 0.2));
+      for (const c of cols) {
+        c.scale.y = Math.max(0.001, cp);
+        c.position.y = (FLOORS * H * cp) / 2;
+      }
+
+      // Scroll turns the tower and lifts it slightly as the hero leaves.
+      const sc = Math.min(1.5, window.scrollY / Math.max(1, window.innerHeight));
+      g.rotation.y = t * 0.055 + sc * 0.9;
       const wide = window.innerWidth >= 900;
-      g.position.x = wide ? 3.4 : 0;
-      camera.position.set(eased.x * 1.4, 2.4 - eased.y * 0.7, wide ? 15 : 19);
-      camera.lookAt(g.position.x, 1.4, 0);
+      g.position.x = wide ? 4.6 : 0;
+      g.position.y = (wide ? -5.2 : -8.4) + sc * 1.2;
+      camera.position.set(eased.x * 1.4, 2.4 - eased.y * 0.7, (wide ? 19.5 : 19) - sc * 1.5);
+      // Aim at the centre (not the tower) so on wide screens the tower sits right of the copy.
+      camera.lookAt(0, wide ? 2 : 1.4, 0);
       renderer.render(scene, camera);
     },
     dispose() {
